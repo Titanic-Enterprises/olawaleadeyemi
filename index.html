@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olawale Adeyemi · Portfolio</title>
+<link rel="stylesheet" href="typography.css">
+<style>
+/* VOICE: calm, confident, junior developer — honest and tidy, not flashy
+   IDEA: a developer's own clean, hand-built page; projects shown inside browser windows
+   PICTURE: portrait in a blue-framed panel; each project drawn as a small browser mock-up
+   COLOUR and TYPE: near-black ground, electric blue accent, white text; Century Gothic in regular, bold, italic
+   LAYOUT: nav, hero (intro + photo), about, two project rows, skills, learning path, AI note, contact, footer */
+:root{color-scheme:dark;--bg:#07090f;--panel:#0e131d;--line:#1c2535;--ink:#f2f5fa;--muted:#9aa6b8;--blue:#2f7cf6;--blue2:#7fb2ff;--deep:#0b1f44}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip}
+a{color:var(--blue2)}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:12px}
+h3{font-size:22px}
+p{margin:0 0 14px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.lead{color:var(--muted);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,9,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,18px);flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+/* hero */
+.hero{background:radial-gradient(ellipse 70% 80% at 85% 30%,#0f2a5c 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hello{color:var(--blue2);font-style:italic;font-size:18px;margin-bottom:10px}
+.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:8px}
+.role{font-size:clamp(18px,2.2vw,22px);color:var(--ink);margin-bottom:22px}
+.role b{color:var(--blue2)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;line-height:1;text-decoration:none;border:2px solid var(--blue)}
+.btn.fill{background:var(--blue);color:#fff}
+.btn.ghost{color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+.photo{position:relative;justify-self:center;width:min(100%,380px)}
+.photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--blue);border-radius:22px}
+.photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.badge{position:absolute;left:-14px;bottom:28px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.badge i{color:var(--muted)}
+/* about */
+.about{border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fact b{display:block;font-size:22px;color:var(--blue2)}
+.fact span{font-size:14px;color:var(--muted)}
+/* projects */
+.projects{background:linear-gradient(180deg,var(--bg),#0a1222)}
+.proj{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:48px;padding:clamp(20px,3vw,34px);background:var(--panel);border:1px solid var(--line);border-radius:22px}
+.proj.flip .shot{order:2}
+.tag{display:inline-block;font-size:13px;color:var(--blue2);font-style:italic;margin-bottom:8px}
+.proj h3{margin-bottom:12px}
+.proj ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+.proj li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--deep);color:var(--blue2);border:1px solid #1f3f78}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#141b28}
+.bar i{width:10px;height:10px;border-radius:50%;background:#33415a}
+.bar span{margin-left:10px;flex:1;background:#0b111b;color:#7f8ba0;font-size:12px;border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot svg{display:block;width:100%;height:auto}
+/* skills */
+.skills .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h3 em{font-style:normal;font-size:12px;font-weight:400;color:var(--muted);margin-left:auto}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.card li:first-child{border-top:0}
+.lvl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:16px}
+.meter{height:6px;background:#1a2232;border-radius:9px;margin-top:6px;overflow:hidden}
+.meter div{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));border-radius:9px}
+/* path */
+.path ol{list-style:none;margin:34px 0 0;padding:0;border-left:2px solid var(--line)}
+.path li{position:relative;padding:0 0 30px 30px}
+.path li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.path li.now::before{background:var(--blue);box-shadow:0 0 0 6px rgba(47,124,246,.2)}
+.path h3{font-size:19px;margin-bottom:4px}
+.path .where{color:var(--blue2);font-style:italic;font-size:15px;margin-bottom:6px}
+.path p{color:var(--muted);max-width:62ch}
+/* ai */
+.ai .box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);background:linear-gradient(135deg,#0d2654,#081226);border:1px solid #1f3f78;border-radius:22px;padding:clamp(24px,4vw,48px)}
+.ai p{color:#c9d6ea}
+.ai ul{margin:0;padding-left:20px;color:#c9d6ea}
+.ai li{margin-bottom:8px}
+.ai strong{color:#fff}
+/* contact */
+.contact{text-align:center;border-top:1px solid var(--line)}
+.contact .lead{margin:0 auto 26px}
+.contact .btns{justify-content:center}
+.email{display:inline-block;font-size:clamp(18px,3vw,24px);font-weight:700;color:var(--blue2);text-decoration:none;border-bottom:2px solid var(--blue);margin-bottom:24px;overflow-wrap:anywhere}
+.btns.small{margin-top:20px}
+button.btn{cursor:pointer;background:none}
+footer{padding:26px max(5vw,18px);border-top:1px solid var(--line);color:var(--muted);font-size:14px;text-align:center}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:rise .8s ease both}.hero .photo{animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){.hero .wrap>*{animation:none}html{scroll-behavior:auto}}
+@media(max-width:860px){
+  .hero .wrap,.about .wrap,.proj,.ai .box{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .shot{order:0}
+  .skills .grid{grid-template-columns:minmax(0,1fr)}
+  .photo{width:min(78%,340px);margin-top:10px}
+}
+@media(max-width:600px){
+  .links{gap:14px}.links a{font-size:14px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .badge{left:-6px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Olawale<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#learning">Learning</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Olawale Adeyemi</h1>
+      <p class="role"><b>HTML developer</b> · CSS &amp; JavaScript</p>
+      <p class="lead">I build clean, well-structured web pages with a strong focus on HTML. I enjoy turning a simple idea into a page that is easy to read, easy to use and works on any screen. I'm still growing, and I learn something new with every project I finish.</p>
+      <div class="btns">
+        <a class="btn fill" href="#work">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="images/olawale.jpg" alt="Portrait of Olawale Adeyemi">
+      <div class="badge"><b>Currently:</b> <i>AI Frontend Engineering, FlyRank</i></div>
+    </div>
+  </div>
+</header>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">A beginner-level developer with solid basics.</p>
+    </div>
+    <div>
+      <p>My journey into web development started with HTML, and it is still the part I am strongest in. I care about writing markup that is semantic and tidy, so that a page makes sense to the browser, to screen readers and to the next person who reads my code.</p>
+      <p>From there I learned CSS to lay pages out and make them look good on phones and computers, and enough JavaScript to add simple interactions. I learned through an online course on Alison and through coursework at JCTech Academy, and I am now working towards a certificate in AI Frontend Engineering at FlyRank.</p>
+      <div class="facts">
+        <div class="fact"><b>2</b><span>completed projects</span></div>
+        <div class="fact"><b>HTML</b><span>my strongest skill</span></div>
+        <div class="fact"><b>1</b><span>certificate in progress</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band projects" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">Two projects I built while learning. Each one taught me something I now use every time I write code.</p>
+
+    <article class="proj reveal">
+      <div class="shot" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>fresh-fruits / index.html</span></div>
+        <svg viewBox="0 0 560 360">
+          <rect width="560" height="360" fill="#fffaf2"/>
+          <rect width="560" height="42" fill="#2e7d32"/>
+          <text x="22" y="27" fill="#fff" font-size="16" font-weight="700">FreshFruits</text>
+          <g fill="#e8f5e9" font-size="11"><text x="300" y="26">Home</text><text x="348" y="26">Fruits</text><text x="398" y="26">About</text><text x="448" y="26">Contact</text></g>
+          <rect x="497" y="13" width="44" height="18" rx="9" fill="#ffb300"/><text x="507" y="26" font-size="10" fill="#3e2723">Cart 3</text>
+          <text x="30" y="96" font-size="24" font-weight="700" fill="#1b5e20">Fresh fruits,</text>
+          <text x="30" y="124" font-size="24" font-weight="700" fill="#1b5e20">delivered daily</text>
+          <text x="30" y="148" font-size="11" fill="#5d6b5e">Picked ripe, packed with care.</text>
+          <rect x="30" y="162" width="96" height="28" rx="14" fill="#2e7d32"/><text x="46" y="180" font-size="11" fill="#fff">Shop now</text>
+          <circle cx="410" cy="118" r="62" fill="#ffe0b2"/>
+          <circle cx="388" cy="124" r="30" fill="#e53935"/><path d="M388 94q4-12 14-14" stroke="#5d4037" stroke-width="3" fill="none"/><ellipse cx="404" cy="84" rx="10" ry="5" fill="#43a047"/>
+          <circle cx="436" cy="132" r="26" fill="#fb8c00"/><circle cx="430" cy="124" r="5" fill="#ffb74d"/>
+          <ellipse cx="420" cy="160" rx="40" ry="9" fill="#fdd835" transform="rotate(-12 420 160)"/>
+          <g font-size="11">
+            <g transform="translate(30 222)"><rect width="155" height="118" rx="10" fill="#fff" stroke="#e0e0e0"/><circle cx="77" cy="40" r="22" fill="#e53935"/><text x="12" y="84" font-weight="700" fill="#263238">Apples</text><text x="12" y="102" fill="#2e7d32">₦1,500 / kg</text><rect x="104" y="90" width="40" height="18" rx="9" fill="#2e7d32"/><text x="114" y="103" fill="#fff" font-size="10">Add</text></g>
+            <g transform="translate(202 222)"><rect width="155" height="118" rx="10" fill="#fff" stroke="#e0e0e0"/><circle cx="77" cy="40" r="22" fill="#fb8c00"/><text x="12" y="84" font-weight="700" fill="#263238">Oranges</text><text x="12" y="102" fill="#2e7d32">₦1,200 / kg</text><rect x="104" y="90" width="40" height="18" rx="9" fill="#2e7d32"/><text x="114" y="103" fill="#fff" font-size="10">Add</text></g>
+            <g transform="translate(374 222)"><rect width="155" height="118" rx="10" fill="#fff" stroke="#e0e0e0"/><ellipse cx="77" cy="40" rx="30" ry="12" fill="#fdd835" transform="rotate(-15 77 40)"/><text x="12" y="84" font-weight="700" fill="#263238">Bananas</text><text x="12" y="102" fill="#2e7d32">₦900 / bunch</text><rect x="104" y="90" width="40" height="18" rx="9" fill="#2e7d32"/><text x="114" y="103" fill="#fff" font-size="10">Add</text></g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="tag">Project 01 · Built while taking an Alison course</span>
+        <h3>FreshFruits: a fruit shop website</h3>
+        <p>A website for a small fruit shop, which I built step by step while following a web development course on Alison. I used it to practise everything the course taught, from page structure to styling and interaction.</p>
+        <ul>
+          <li>Semantic HTML layout: header, navigation, hero, shop, about, contact and footer</li>
+          <li>Fruit cards created from a JavaScript array, with category filter buttons</li>
+          <li>A working cart: add items, change quantities and see the total in Naira</li>
+          <li>Contact form with JavaScript validation and clear error messages</li>
+          <li>Responsive layout with a mobile menu, built with Flexbox and CSS Grid</li>
+        </ul>
+        <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Flexbox &amp; Grid</span><span class="chip">JavaScript</span></div>
+        <div class="btns small"><a class="btn fill" href="fruit/index.html">View live project</a></div>
+      </div>
+    </article>
+
+    <article class="proj flip reveal">
+      <div class="shot" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>titanic-enterprises / index.html</span></div>
+        <svg viewBox="0 0 560 360">
+          <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a33"/><stop offset="1" stop-color="#12305a"/></linearGradient></defs>
+          <rect width="560" height="360" fill="#f5f8fc"/>
+          <rect width="560" height="230" fill="url(#tg)"/>
+          <circle cx="470" cy="50" r="90" fill="#d4a64a" opacity=".12"/>
+          <circle cx="36" cy="26" r="11" fill="none" stroke="#d4a64a" stroke-width="2"/>
+          <text x="54" y="31" fill="#d4a64a" font-size="13" font-weight="700">TITANIC <tspan fill="#fff">ENTERPRISES</tspan></text>
+          <g fill="#c7d3e3" font-size="11"><text x="330" y="30">About</text><text x="376" y="30">Services</text><text x="434" y="30">Skills</text><text x="478" y="30">Contact</text></g>
+          <text x="36" y="84" fill="#d4a64a" font-size="11">Welcome aboard</text>
+          <text x="36" y="114" fill="#fff" font-size="24" font-weight="700">BUILDING STRONG,</text>
+          <text x="36" y="142" fill="#fff" font-size="24" font-weight="700">SIMPLE WEBSITES</text>
+          <text x="36" y="166" fill="#f0cd84" font-size="13">I am a web developer|</text>
+          <rect x="36" y="180" width="96" height="26" rx="4" fill="#d4a64a"/><text x="50" y="197" font-size="10" fill="#0a1a33">Work with me</text>
+          <rect x="140" y="180" width="80" height="26" rx="4" fill="none" stroke="#d4a64a" stroke-width="1.5"/><text x="156" y="197" font-size="10" fill="#fff">About me</text>
+          <path d="M0 215 C140 190 280 240 420 215 S560 200 560 210 V236 H0z" fill="#f5f8fc"/>
+          <g>
+            <g transform="translate(36 252)"><rect width="150" height="88" rx="10" fill="#fff" stroke="#e3e8ef"/><rect x="14" y="14" width="26" height="26" rx="6" fill="#0a1a33"/><text x="18" y="31" font-size="10" fill="#d4a64a">&lt;/&gt;</text><text x="14" y="60" font-size="11" font-weight="700" fill="#0a1a33">Simple websites</text><rect x="14" y="70" width="110" height="5" rx="2" fill="#e3e8ef"/></g>
+            <g transform="translate(205 252)"><rect width="150" height="88" rx="10" fill="#fff" stroke="#d4a64a"/><rect x="14" y="14" width="26" height="26" rx="6" fill="#0a1a33"/><text x="20" y="31" font-size="10" fill="#d4a64a">{ }</text><text x="14" y="60" font-size="11" font-weight="700" fill="#0a1a33">Responsive layouts</text><rect x="14" y="70" width="110" height="5" rx="2" fill="#e3e8ef"/></g>
+            <g transform="translate(374 252)"><rect width="150" height="88" rx="10" fill="#fff" stroke="#e3e8ef"/><rect x="14" y="14" width="26" height="26" rx="6" fill="#0a1a33"/><text x="21" y="31" font-size="10" fill="#d4a64a">JS</text><text x="14" y="60" font-size="11" font-weight="700" fill="#0a1a33">Basic interactions</text><rect x="14" y="70" width="110" height="5" rx="2" fill="#e3e8ef"/></g>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <span class="tag">Project 02 · From my learning experience at JCTech Academy</span>
+        <h3>Titanic Enterprises: my personal portfolio page</h3>
+        <p>During my learning at JCTech Academy, I created a personal portfolio page for my own brand, Titanic Enterprises. It brings together everything I practised: planning a page, structuring it properly and making it feel professional.</p>
+        <ul>
+          <li>About section with my photo, quick facts and the story behind the brand name</li>
+          <li>Services cards laid out with CSS Grid, with hover effects</li>
+          <li>Typing text effect and skill bars that animate when they scroll into view</li>
+          <li>Header that changes colour on scroll, mobile menu and back-to-top button</li>
+          <li>Contact section with my email, a copy-email button and form validation</li>
+        </ul>
+        <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS Grid</span><span class="chip">Media queries</span><span class="chip">JavaScript</span></div>
+        <div class="btns small"><a class="btn fill" href="titanic/index.html">View live project</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">What I can do today, and what I'm still strengthening.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <h3>HTML <em>Strongest</em></h3>
+        <ul>
+          <li>Semantic page structure</li>
+          <li>Forms, inputs and validation</li>
+          <li>Tables, lists, links and media</li>
+          <li>Basic accessibility (alt text, labels)</li>
+        </ul>
+        <div class="lvl"><span>Confidence</span><span>Good</span></div>
+        <div class="meter"><div style="width:80%"></div></div>
+      </div>
+      <div class="card reveal">
+        <h3>CSS <em>Comfortable</em></h3>
+        <ul>
+          <li>Flexbox and basic CSS Grid</li>
+          <li>Responsive design with media queries</li>
+          <li>Colours, fonts and spacing</li>
+          <li>Simple hover effects and transitions</li>
+        </ul>
+        <div class="lvl"><span>Confidence</span><span>Fair</span></div>
+        <div class="meter"><div style="width:65%"></div></div>
+      </div>
+      <div class="card reveal">
+        <h3>JavaScript <em>Learning</em></h3>
+        <ul>
+          <li>Variables, functions and events</li>
+          <li>Selecting and changing page elements</li>
+          <li>Simple interactions (counters, toggles)</li>
+          <li>Tools: VS Code, Chrome DevTools</li>
+        </ul>
+        <div class="lvl"><span>Confidence</span><span>Basic</span></div>
+        <div class="meter"><div style="width:40%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band path" id="learning">
+  <div class="wrap">
+    <h2>Learning path</h2>
+    <p class="lead">Where my skills come from, and where I'm heading next.</p>
+    <ol>
+      <li class="reveal">
+        <h3>Web development course</h3>
+        <p class="where">Alison</p>
+        <p>Learned the foundations of HTML and CSS, with an introduction to JavaScript. Built the FreshFruits website alongside the lessons.</p>
+      </li>
+      <li class="reveal">
+        <h3>Frontend web development coursework</h3>
+        <p class="where">JCTech Academy</p>
+        <p>Practised planning and building complete pages, responsive layouts and basic JavaScript. Created my personal portfolio page, Titanic Enterprises, during this course.</p>
+      </li>
+      <li class="now reveal">
+        <h3>AI Frontend Engineering certificate, in progress</h3>
+        <p class="where">FlyRank</p>
+        <p>Currently studying how to build modern frontends and how to use AI tools well and responsibly in a developer's daily work.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band ai">
+  <div class="wrap">
+    <div class="box reveal">
+      <div>
+        <h2>How AI helps my workflow</h2>
+        <p>I'm open about it: AI tools have helped me learn faster and work more smoothly. I use them as a study partner and an assistant, while still writing and understanding my own code.</p>
+      </div>
+      <ul>
+        <li><strong>Understanding errors:</strong> asking for a clear explanation when something doesn't work, then fixing it myself.</li>
+        <li><strong>Learning concepts:</strong> getting simple examples of new HTML, CSS or JavaScript ideas.</li>
+        <li><strong>Reviewing my code:</strong> checking for cleaner structure and better accessibility.</li>
+        <li><strong>Staying in flow:</strong> spending less time stuck and more time building.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="lead">I'm looking for an opportunity to grow as a frontend developer, contribute to real projects and keep learning from an experienced team.</p>
+    <a class="email" href="mailto:olawaleadeyemi672@gmail.com">olawaleadeyemi672@gmail.com</a>
+    <div class="btns"><a class="btn fill" href="mailto:olawaleadeyemi672@gmail.com">Email me</a><button class="btn ghost" id="copyEmail" type="button">Copy email</button></div>
+  </div>
+</section>
+
+<footer>© 2026 Olawale Adeyemi · <a href="mailto:olawaleadeyemi672@gmail.com">olawaleadeyemi672@gmail.com</a></footer>
+<script>
+{
+  const b = document.getElementById('copyEmail');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('olawaleadeyemi672@gmail.com'); b.textContent = 'Copied!'; }
+    catch (e) { b.textContent = 'Please copy it above'; }
+    setTimeout(() => b.textContent = 'Copy email', 2000);
+  });
+}
+</script>
+
+</body>
+</html>

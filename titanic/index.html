@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titanic Enterprises | Olawale Adeyemi</title>
+  <link rel="stylesheet" href="../typography.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#home" class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 24 h24 l-4 6 h-16z" fill="currentColor"/>
+          <rect x="13" y="16" width="4" height="8" fill="currentColor"/>
+          <rect x="19" y="13" width="4" height="11" fill="currentColor"/>
+          <rect x="25" y="16" width="3" height="8" fill="currentColor"/>
+        </svg>
+        Titanic <span>Enterprises</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+
+      <ul class="menu" id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="eyebrow">Welcome aboard</p>
+        <h1>Building strong, simple websites</h1>
+        <p class="typing">I am a <span id="typed">web developer</span><span class="cursor">|</span></p>
+        <p class="hero-text">Titanic Enterprises is my personal brand as a beginner frontend developer. I create clean, reliable web pages for people and small businesses, one solid section at a time.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-gold">Work with me</a>
+          <a href="#about" class="btn btn-line">About me</a>
+        </div>
+      </div>
+
+      <!-- decorative waves -->
+      <svg class="waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C240 20 480 120 720 70 S1200 20 1440 70 V140 H0z" fill="#12305a" opacity=".6"/>
+        <path d="M0 95 C260 55 520 135 760 95 S1220 55 1440 95 V140 H0z" fill="#f5f8fc"/>
+      </svg>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img src="../images/olawale.jpg" alt="Olawale Adeyemi, founder of Titanic Enterprises">
+        </div>
+        <div>
+          <h2>About me</h2>
+          <p>Hello, I'm <strong>Olawale Adeyemi</strong>. I built this page during my coursework at JCTech Academy to put my HTML, CSS and JavaScript skills into one real project: a personal portfolio for my own brand.</p>
+          <p>I chose the name <strong>Titanic Enterprises</strong> because I want to build things that are big in quality, even when they start small. I'm also learning from every mistake, so my work keeps getting stronger.</p>
+          <ul class="quick-facts">
+            <li><span>Based in</span>Lagos, Nigeria</li>
+            <li><span>Focus</span>HTML &amp; CSS</li>
+            <li><span>Learning</span>JavaScript &amp; AI frontend</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="section services" id="services">
+      <div class="container">
+        <h2 class="center">What I can do</h2>
+        <p class="center lead">Small, useful services I can offer with my current skills.</p>
+
+        <div class="service-grid">
+          <article class="service">
+            <div class="icon">&lt;/&gt;</div>
+            <h3>Simple websites</h3>
+            <p>One-page or small multi-page websites written in clean, semantic HTML.</p>
+          </article>
+          <article class="service">
+            <div class="icon">{ }</div>
+            <h3>Responsive layouts</h3>
+            <p>Pages styled with CSS Flexbox and Grid that look good on phones and laptops.</p>
+          </article>
+          <article class="service">
+            <div class="icon">JS</div>
+            <h3>Basic interactions</h3>
+            <p>Menus, buttons, form checks and small features using plain JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="section skills" id="skills">
+      <div class="container skills-grid">
+        <div>
+          <h2>My skills</h2>
+          <p class="lead">Honest levels for where I am today.</p>
+        </div>
+        <div class="bars" id="bars">
+          <div class="bar-item">
+            <p>HTML <span>80%</span></p>
+            <div class="bar"><div class="fill" data-width="80"></div></div>
+          </div>
+          <div class="bar-item">
+            <p>CSS <span>65%</span></p>
+            <div class="bar"><div class="fill" data-width="65"></div></div>
+          </div>
+          <div class="bar-item">
+            <p>JavaScript <span>40%</span></p>
+            <div class="bar"><div class="fill" data-width="40"></div></div>
+          </div>
+          <div class="bar-item">
+            <p>Using AI tools in my workflow <span>60%</span></p>
+            <div class="bar"><div class="fill" data-width="60"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Let's talk</h2>
+          <p class="lead">Have a small project or an opportunity? I'd love to hear from you.</p>
+          <a class="email-link" href="mailto:olawaleadeyemi672@gmail.com">olawaleadeyemi672@gmail.com</a>
+          <button class="copy-btn" id="copyBtn" type="button">Copy email</button>
+        </div>
+
+        <form class="form" id="form" novalidate>
+          <div class="field">
+            <label for="fullname">Name</label>
+            <input type="text" id="fullname" placeholder="Your name">
+            <small></small>
+          </div>
+          <div class="field">
+            <label for="mail">Email</label>
+            <input type="email" id="mail" placeholder="you@example.com">
+            <small></small>
+          </div>
+          <div class="field">
+            <label for="msg">Message</label>
+            <textarea id="msg" rows="4" placeholder="Tell me about your project"></textarea>
+            <small></small>
+          </div>
+          <button class="btn btn-gold" type="submit">Send message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Titanic Enterprises · Olawale Adeyemi</p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

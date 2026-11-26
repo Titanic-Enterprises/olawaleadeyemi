@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshFruits | Fresh fruits delivered daily</title>
+  <link rel="stylesheet" href="../typography.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="#home" class="logo">Fresh<span>Fruits</span></a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-small">Farm to your door in Lagos</p>
+          <h1>Fresh fruits, <br>delivered daily.</h1>
+          <p>We pick ripe, juicy fruits every morning and bring them straight to your home. Healthy snacking has never been this easy.</p>
+          <div class="hero-buttons">
+            <a href="#shop" class="btn btn-primary">Shop now</a>
+            <a href="#about" class="btn btn-outline">Learn more</a>
+          </div>
+        </div>
+
+        <div class="hero-image" aria-hidden="true">
+          <svg viewBox="0 0 400 360">
+            <circle cx="200" cy="180" r="160" fill="#ffe8c7"/>
+            <ellipse cx="200" cy="300" rx="150" ry="22" fill="#f2cf9b"/>
+            <!-- bowl -->
+            <path d="M70 200 h260 a130 110 0 0 1 -260 0z" fill="#7a4b2a"/>
+            <path d="M70 200 h260" stroke="#5c361d" stroke-width="10" stroke-linecap="round"/>
+            <!-- fruits -->
+            <ellipse cx="225" cy="150" rx="95" ry="26" fill="#ffd43b" transform="rotate(-18 225 150)"/>
+            <ellipse cx="225" cy="142" rx="88" ry="12" fill="#ffe680" transform="rotate(-18 225 142)"/>
+            <circle cx="135" cy="168" r="44" fill="#e8442e"/>
+            <circle cx="122" cy="152" r="10" fill="#ff8a78"/>
+            <path d="M138 126 q6 -20 22 -22" stroke="#5c361d" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="166" cy="110" rx="16" ry="8" fill="#4caf50"/>
+            <circle cx="230" cy="180" r="40" fill="#ff922b"/>
+            <circle cx="218" cy="168" r="8" fill="#ffc078"/>
+            <circle cx="292" cy="176" r="32" fill="#7b2ea8"/>
+            <circle cx="282" cy="166" r="6" fill="#b57bd9"/>
+            <circle cx="186" cy="196" r="22" fill="#8bc34a"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOP ===== -->
+    <section class="shop" id="shop">
+      <div class="container">
+        <h2 class="section-title">Our fruits</h2>
+        <p class="section-sub">Pick a category, then add your favourites to the cart.</p>
+
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="local">Local</button>
+          <button class="filter" data-filter="citrus">Citrus</button>
+          <button class="filter" data-filter="tropical">Tropical</button>
+        </div>
+
+        <!-- Product cards are added here by script.js -->
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
+      <div class="container about-inner">
+        <div class="about-box">
+          <h2 class="section-title">Why FreshFruits?</h2>
+          <p>We started FreshFruits to make good fruit easy to get. We buy from trusted local farmers and markets, check every fruit by hand and deliver on the same day.</p>
+        </div>
+        <ul class="features">
+          <li><strong>Picked fresh</strong><span>Bought every morning, never stored for days.</span></li>
+          <li><strong>Same-day delivery</strong><span>Order before 2pm and get it today.</span></li>
+          <li><strong>Fair prices</strong><span>Good fruit should not cost too much.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <div>
+          <h2 class="section-title">Contact us</h2>
+          <p class="section-sub">Questions about an order or bulk buying? Send us a message.</p>
+          <p class="contact-info">Phone: 0800 000 0000<br>Open: Mon to Sat, 8am to 6pm</p>
+        </div>
+
+        <form class="form" id="contactForm" novalidate>
+          <label for="name">Full name</label>
+          <input type="text" id="name" placeholder="Your name">
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com">
+
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" placeholder="How can we help?"></textarea>
+
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== CART PANEL ===== -->
+  <aside class="cart" id="cart" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your cart</h3>
+      <button class="close-btn" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-foot">
+      <p>Total: <strong id="cartTotal">₦0</strong></p>
+      <button class="btn btn-primary" id="clearCart">Clear cart</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> FreshFruits. Built by Olawale Adeyemi as a learning project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

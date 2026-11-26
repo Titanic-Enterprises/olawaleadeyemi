@@ -1,0 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400..700;1,400..700&display=swap");
+
+html {
+  font-family: "Century Gothic", CenturyGothic, "Urbanist", "URW Gothic", "TeX Gyre Adventor", sans-serif;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
